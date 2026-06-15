@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if ativos %}
+        <h1>Lista de Ativos</h1>
+        <ul>
+            {% for ativo in ativos %}
+                <li>{{ ativo.codigo }} - {{ ativo.nome }}</li>
+            {% endfor %}
+        </ul>
+        
+    {% else %}
+        <p>Nenhum ativo encontrado.</p>
+    {% endif %}
+</body>
+</html>
