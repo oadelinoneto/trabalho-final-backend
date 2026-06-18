@@ -24,4 +24,9 @@ class Operacao:
         pass
 
     def validate(self):
-        pass
+        tipo_operacao = self.data.get('tipo_operacao')
+        quantidade = self.data.get('quantidade')
+        valor_unitario = self.data.get('valor_unitario')
+        codigo_ativo = self.data.get('codigo_ativo')
+        
+        

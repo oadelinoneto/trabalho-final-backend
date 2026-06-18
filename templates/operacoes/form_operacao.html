@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="operacoes/salvar_operacao">
+    
+    
+    <label for="tipo_operacao">Tipo da operação</label>
+    <select name="tipo_operacao" id="tipo_operacao" required>
+        <option value="">Tipo de operação</option>
+        <option value="compra">Compra</option>
+        <option value="venda">Venda</option>
+    </select>
+    
+    <label for="quantidade">Quantidade</label>
+    <input type="number" name="quantidade" id="quantidade" required>
+
+    
+    <label for="valor_unitario">Valor Unitário</label>
+    <input type="number" name="valor_unitario" id="valor_unitario" required>
+
+    <label for="codigo_ativo">Código do ativo</label>
+    <input type="text" name="codigo_ativo" id="codigo_ativo" required>
+
+    <button type="submit">Escolher ativo</button>
+
+    <p>Escolha um dos ativos abaixo</p>
+    </form>
+
+        {% if context.ativos %}
+        {% set ns = namespace(contagem = 1) %}
+
+        <h1>Lista de Ativos</h1>
+        <ul>
+            
+            {% for ativo in context.ativos %}
+                <p>Ativo numero : {{ ns.contagem }}</p>
+                <li>{{ ativo.data.codigo }}</li>
+                <li>{{ ativo.data.cnpj }}</li>
+                <li>{{ ativo.data.nome }}</li>
+                {% set ns.contagem = ns.contagem + 1 %}
+            {% endfor %}
+        </ul>
+        
+    {% else %}
+        <p>Nenhum ativo encontrado.</p>
+    {% endif %}
+</body>
+</html>

@@ -22,3 +22,17 @@ def adicionar_rotas(app: Flask):
         view_func = ativo_controller.salvar_ativo,
         methods = ['POST']
     )
+
+    app.add_url_rule(
+        rule = '/ativos/pesquisar_ativo',
+        endpoint = 'ativo_encontrado',
+        view_func = ativo_controller.exibir_pesquisa,
+        methods = ['GET']
+    )
+
+    app.add_url_rule(
+        rule = '/ativos/resultado_pesquisa',
+        endpoint = 'ativo_resultado',
+        view_func= ativo_controller.processar_pesquisa,
+        methods = ['GET']
+    )

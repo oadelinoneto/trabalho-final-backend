@@ -34,7 +34,8 @@ class SQLiteDB:
             self.conn.commit()
             return self.cursor.rowcount  # Retorna o número de linhas afetadas 
         except sqlite3.Error as e:
-            self.cursor.rollback()  # Desfaz as alterações em caso de erro
+            if self.conn:
+                self.conn.rollback()  # Desfaz as alterações em caso de erro
             print(f"Erro ao executar: {e}")
             return 0
 
@@ -56,5 +57,6 @@ class SQLiteDB:
             self.conn.commit() # Salva as alterações
             print("Script executado com sucesso!")
         except sqlite3.Error as e:
-            self.cursor.rowback()  # Desfaz as alterações em caso de erro
+            if self.conn:
+                self.conn.rollback()  # Desfaz as alterações em caso de erro
             print(f"Erro ao executar o script: {e}")

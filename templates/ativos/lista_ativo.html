@@ -6,11 +6,18 @@
     <title>Document</title>
 </head>
 <body>
-    {% if ativos %}
+    {% if context.ativos %}
+        {% set ns = namespace(contagem = 1) %}
+
         <h1>Lista de Ativos</h1>
         <ul>
-            {% for ativo in ativos %}
-                <li>{{ ativo.codigo }} - {{ ativo.nome }}</li>
+            
+            {% for ativo in context.ativos %}
+                <p>Ativo numero : {{ ns.contagem }}</p>
+                <li>{{ ativo.data.codigo }}</li>
+                <li>{{ ativo.data.cnpj }}</li>
+                <li>{{ ativo.data.nome }}</li>
+                {% set ns.contagem = ns.contagem + 1 %}
             {% endfor %}
         </ul>
         
