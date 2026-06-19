@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS operacoes (
     data TEXT DEFAULT CURRENT_DATE NOT NULL
     CHECK (
         length(trim(data)) > 0
-    )
+    ),
 
     codigo_ativo TEXT NOT NULL,
 

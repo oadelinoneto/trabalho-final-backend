@@ -6,6 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-   <h1>NENHUM ATIVO FOI REGISTRADO DEVIDO A UM ERRO</h1> 
+        <h1>Erro ao realizar a operação</h1>
+        <ul>
+            {% for erro in context.erros %}
+                <li>{{ erro }}</li>
+            {% endfor %}
+        </ul>
 </body>
 </html>

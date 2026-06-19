@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if context.operacoes %}
+        {% set ns = namespace(contagem = 1) %}
+
+        <h1>Lista de Operações</h1>
+        <ul>
+            
+            {% for operacao in context.operacoes %}
+                <p>Operação numero : {{ ns.contagem }}</p>
+                <li>ID : {{ operacao.data.id }}</li>
+                <li>Tipo : {{ operacao.data.tipo_da_operacao }}</li>
+                <li>Código do Ativo : {{ operacao.data.codigo_ativo }}</li>
+                <li>Quantidade : {{ operacao.data.quantidade }}</li>
+                <li>Valor Unitário : {{ operacao.data.valor_unitario }}</li>
+                <li>Valor Bruto : {{ operacao.data.valor_bruto }}</li>
+                <li>Valor Líquido : {{ operacao.data.valor_liquido }}</li>
+                <li>Data : {{ operacao.data.data }}</li>
+                {% set ns.contagem = ns.contagem + 1 %}
+            {% endfor %}
+        </ul>
+        
+    {% else %}
+        <p>Nenhum ativo encontrado.</p>
+    {% endif %}
+</body>
+</html>
