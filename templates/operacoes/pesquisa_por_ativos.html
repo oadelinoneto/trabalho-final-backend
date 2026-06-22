@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Pesquisa por ativo</h1>
+    <form action="/operacoes/resultado_pesquisa_ativo" method="post">
+
+    <label for="codigo_ativo">Selecione um ativo: </label>
+    <select name="codigo_ativo" id="codigo_ativo" required>
+        {% for ativo in context.ativos %}
+            <option value="{{ ativo.data.codigo }}">
+                {{ ativo.data.codigo }} -  {{ ativo.data.nome }} - {{ ativo.data.cnpj}}
+            </option>
+        {% endfor %}
+    </select>
+    <br><br>
+    <button type="submit">Pesquisar por ativo</button>
+
+
+    </form>
+    <br><br>
+    
+    <a href="/">Voltar ao inicio</a>
+
+</body>
+</html>

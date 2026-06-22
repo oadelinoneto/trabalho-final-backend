@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for operacao in context.operacoes %}
+        <ul>
+            <li>Id : {{ operacao.data.id }}</li>
+            <li>Tipo da Operação : {{ operacao.data.tipo_da_operacao }}</li>
+            <li>Código do Ativo : {{ operacao.data.codigo_ativo }}</li>
+            <li>Quantidade : {{ operacao.data.quantidade }}</li>
+            <li>Valor Unitário : {{ operacao.data.valor_unitario }}</li>
+            <li>Valor Bruto : {{ operacao.data.valor_bruto }}</li>
+            <li>Taxa B3 : {{ operacao.data.taxa_b3 }}</li>
+            <li>Valor Líquido : {{ operacao.data.valor_liquido }}</li>
+        </ul>
+        {% endfor %}
+
+        <a href="/">Voltar ao inicio</a>
+
+</body>
+</html>

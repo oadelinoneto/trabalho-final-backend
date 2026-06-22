@@ -8,6 +8,7 @@
 <body>
     <form action="/operacoes/salvar_operacao" method="post">
     
+    <h1>Insira os dados da operação</h1>
     
     <label for="tipo_operacao">Tipo da operação</label>
 
@@ -16,13 +17,14 @@
         <option value="COMPRA">Compra</option>
         <option value="VENDA">Venda</option>
     </select>
-    
+    <br><br>
     <label for="quantidade">Quantidade</label>
     <input type="number" name="quantidade" id="quantidade" required>
-
+    <br><br>
     
     <label for="valor_unitario">Valor Unitário</label>
     <input type="number" name="valor_unitario" id="valor_unitario" required>
+    <br><br>
 
     <label for="codigo_ativo">Código do ativo</label>
     <select name="codigo_ativo" id="codigo_ativo" required>
@@ -33,9 +35,13 @@
             </option>
         {% endfor %}
     </select>
+    <br><br>
 
     <button type="submit">Efetuar operação</button>
-
- 
+    </form>
+    
+    <br><br>
+    <a href="/">Voltar ao inicio</a>
+    
 </body>
 </html>

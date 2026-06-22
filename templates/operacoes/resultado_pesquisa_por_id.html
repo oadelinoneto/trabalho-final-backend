@@ -15,6 +15,20 @@
     <p>Valor Bruto : {{ context.data.valor_bruto }}</p>
     <p>Taxa B3 : {{ context.data.taxa_b3 }}</p>
     <p>Valor Líquido : {{ context.data.valor_liquido }}</p>
+    <p>Data da Operação : {{ context.data.data }}</p>
+
+    <form action="/operacoes/form_editar_operacao">
+        <input type="hidden" name="id" value="{{ context.data.id }}">
+        <button type="submit">Editar operação</button>
+    </form>
     
+    <form action="/operacoes/confirmacao_excluir_operacao">
+        <input type="hidden" name="id" value="{{ context.data.id }}">
+        <button type="submit">Excluir operação</button>
+    </form>
+
+        <a href="/">Voltar ao inicio</a>
+
+
 </body>
 </html>

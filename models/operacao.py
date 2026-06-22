@@ -8,7 +8,6 @@ class Operacao:
         self.erros = []
 
     def save(self):
-        
         operacaoDAO = OperacaoDAO()
         resultado  = operacaoDAO.create(self)
 
@@ -16,11 +15,34 @@ class Operacao:
             return True
         else:
             return False
+        
 
+    def delete(self, id):
+        operacaoDAO = OperacaoDAO()
+        resultado = operacaoDAO.delete(id)
+
+        if resultado == 1:
+            return True
+        else:
+            return False
+
+    def update_data(self, id, data):
+        operacaoDAO = OperacaoDAO()
+        resultado = operacaoDAO.update(id, data)
+
+        if resultado == 1:
+            return True
+        else:
+            return False
 
     def get_one(self, id):
         operacaoDAO = OperacaoDAO()
         resultado = operacaoDAO.read_one(id)
+        return resultado
+
+    def get_by_code(self, codigo):
+        operacaoDAO = OperacaoDAO()
+        resultado = operacaoDAO.read_by_code(codigo)
         return resultado
 
     def get_all(self):
@@ -72,9 +94,9 @@ class Operacao:
             quantidade = int(quantidade)
             
             if tipo_operacao == 'COMPRA':
-                valor_bruto = quantidade * valor_unitario
-                taxa_b3 = ((quantidade * valor_unitario) * 0.03)
-                valor_liquido = (valor_bruto + taxa_b3)
+                valor_bruto = round(quantidade * valor_unitario, 2)
+                taxa_b3 = round(((quantidade * valor_unitario) * 0.03), 2)
+                valor_liquido = round((valor_bruto + taxa_b3), 2)
 
                 data_validade = {
                     'tipo_da_operacao' : tipo_operacao,
@@ -89,9 +111,9 @@ class Operacao:
                 self.data = data_validade
 
             else:
-                    valor_bruto = quantidade * valor_unitario
-                    taxa_b3 = ((quantidade * valor_unitario) * 0.03)
-                    valor_liquido = (valor_bruto - taxa_b3)
+                    valor_bruto = round(quantidade * valor_unitario, 2)
+                    taxa_b3 = round(((quantidade * valor_unitario) * 0.03), 2)
+                    valor_liquido = round((valor_bruto - taxa_b3), 2)
 
                     data_validade = {
                         'tipo_da_operacao' : tipo_operacao,

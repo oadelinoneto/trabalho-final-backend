@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Tem certeza que deseja excluir a operação de id : {{ context.id }} ?</h1>
+    <form action="/operacoes/excluir_operacao" method="post">
+        <input type="hidden" name="id" value="{{ context.id }}">
+        <button type="submit">Excluir operação</button>
+    </form>
+
+    <a href="/">Cancelar e voltar ao inicio</a>
+
+
+</body>
+</html>

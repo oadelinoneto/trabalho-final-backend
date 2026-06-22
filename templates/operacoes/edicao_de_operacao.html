@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Valores originais : </h1>
+    <p>Id : {{ context.operacao.data.id }}</p> 
+
+    <p>Tipo da Operação : {{ context.operacao.data.tipo_da_operacao }}</p>
+    <p>Código do Ativo : {{ context.operacao.data.codigo_ativo }}</p>
+    <p>Quantidade : {{ context.operacao.data.quantidade }}</p>
+    <p>Valor Unitário : {{ context.operacao.data.valor_unitario }}</p>
+
+    <p>Valor Bruto : {{ context.operacao.data.valor_bruto }}</p>
+    <p>Taxa B3 : {{ context.operacao.data.taxa_b3 }}</p>
+    <p>Valor Líquido : {{ context.operacao.data.valor_liquido }}</p>
+    <p>Data da Operação : {{ context.operacao.data.data }}</p>
+
+    <form action="/operacoes/salvar_edicao" method="post">
+        <input type="hidden" name="id" value="{{ context.operacao.data.id }}">
+
+      <label for="tipo_operacao">Tipo da operação</label>
+
+    <select name="tipo_operacao" id="tipo_operacao" required>
+        <option value="COMPRA">Compra</option>
+        <option value="VENDA">Venda</option>
+    </select>
+    
+
+    <label for="codigo_ativo">Ativo</label>
+    <select name="codigo_ativo" id="codigo_ativo" required>
+        {% for ativo in context.ativos %}
+            <option value="{{ ativo.data.codigo }}">
+                {{ ativo.data.codigo }} -  {{ ativo.data.nome }} - {{ ativo.data.cnpj}}
+            </option>
+        {% endfor %}
+    </select>
+
+        <label for="quantidade">Quantidade</label>
+        <input type="number" name="quantidade" id="quantidade" value="{{ context.operacao.data.quantidade }}">
+
+        <label for="valor_unitario">Valor Unitário</label>
+        <input type="number" name="valor_unitario" id="valor_unitario" value="{{ context.operacao.data.valor_unitario }}">
+
+        <button type="submit">Salvar alterações</button>
+    </form>
+
+    <a href="/">Voltar ao inicio</a>
+
+    
+</body>
+</html>
